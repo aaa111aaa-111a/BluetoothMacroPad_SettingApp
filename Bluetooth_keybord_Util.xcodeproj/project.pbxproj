@@ -21,12 +21,29 @@
 			remoteGlobalIDString = 10C667C92EEAA14300C6FB7B;
 			remoteInfo = Bluetooth_keybord_Util;
 		};
+		10C8A4782F06793900B967FA /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 10C667C22EEAA14300C6FB7B /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 10C8A4682F06793800B967FA;
+			remoteInfo = MacroPadUtil;
+		};
+		10C8A4822F06793900B967FA /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 10C667C22EEAA14300C6FB7B /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 10C8A4682F06793800B967FA;
+			remoteInfo = MacroPadUtil;
+		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
 		10C667CA2EEAA14300C6FB7B /* Bluetooth_keybord_Util.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Bluetooth_keybord_Util.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		10C667D92EEAA14500C6FB7B /* Bluetooth_keybord_UtilTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = Bluetooth_keybord_UtilTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		10C667E32EEAA14500C6FB7B /* Bluetooth_keybord_UtilUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = Bluetooth_keybord_UtilUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		10C8A4692F06793800B967FA /* MacroPadUtil.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MacroPadUtil.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		10C8A4772F06793900B967FA /* MacroPadUtilTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MacroPadUtilTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		10C8A4812F06793900B967FA /* MacroPadUtilUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MacroPadUtilUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -48,6 +65,30 @@
 			);
 			target = 10C667E22EEAA14500C6FB7B /* Bluetooth_keybord_UtilUITests */;
 		};
+		10C8A49D2F06814000B967FA /* Exceptions for "Bluetooth_keybord_Util" folder in "MacroPadUtil" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				AdvancedSettingsView.swift,
+				Bluetooth_keybord_UtilApp.swift,
+				BluetoothManager.swift,
+				ColorExtension.swift,
+				ContentView.swift,
+				DevicesView.swift,
+				GeneralSettingsView.swift,
+				Item.swift,
+				SettingsView.swift,
+				SplashScreenView.swift,
+				Test.swift,
+			);
+			target = 10C8A4682F06793800B967FA /* MacroPadUtil */;
+		};
+		10C8A4A42F0685DD00B967FA /* Exceptions for "MacroPadUtil" folder in "MacroPadUtil" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				MacroPadUtilApp.swift,
+			);
+			target = 10C8A4682F06793800B967FA /* MacroPadUtil */;
+		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -56,6 +97,7 @@
 			exceptions = (
 				10C668002EEAA4D700C6FB7B /* Exceptions for "Bluetooth_keybord_Util" folder in "Bluetooth_keybord_UtilTests" target */,
 				10C668012EEAA4D700C6FB7B /* Exceptions for "Bluetooth_keybord_Util" folder in "Bluetooth_keybord_UtilUITests" target */,
+				10C8A49D2F06814000B967FA /* Exceptions for "Bluetooth_keybord_Util" folder in "MacroPadUtil" target */,
 			);
 			path = Bluetooth_keybord_Util;
 			sourceTree = "<group>";
@@ -68,6 +110,24 @@
 		10C667E62EEAA14500C6FB7B /* Bluetooth_keybord_UtilUITests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = Bluetooth_keybord_UtilUITests;
+			sourceTree = "<group>";
+		};
+		10C8A46A2F06793800B967FA /* MacroPadUtil */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				10C8A4A42F0685DD00B967FA /* Exceptions for "MacroPadUtil" folder in "MacroPadUtil" target */,
+			);
+			path = MacroPadUtil;
+			sourceTree = "<group>";
+		};
+		10C8A47A2F06793900B967FA /* MacroPadUtilTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = MacroPadUtilTests;
+			sourceTree = "<group>";
+		};
+		10C8A4842F06793900B967FA /* MacroPadUtilUITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = MacroPadUtilUITests;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -94,6 +154,27 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		10C8A4662F06793800B967FA /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		10C8A4742F06793900B967FA /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		10C8A47E2F06793900B967FA /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -103,6 +184,9 @@
 				10C667CC2EEAA14300C6FB7B /* Bluetooth_keybord_Util */,
 				10C667DC2EEAA14500C6FB7B /* Bluetooth_keybord_UtilTests */,
 				10C667E62EEAA14500C6FB7B /* Bluetooth_keybord_UtilUITests */,
+				10C8A46A2F06793800B967FA /* MacroPadUtil */,
+				10C8A47A2F06793900B967FA /* MacroPadUtilTests */,
+				10C8A4842F06793900B967FA /* MacroPadUtilUITests */,
 				10C667CB2EEAA14300C6FB7B /* Products */,
 			);
 			sourceTree = "<group>";
@@ -113,6 +197,9 @@
 				10C667CA2EEAA14300C6FB7B /* Bluetooth_keybord_Util.app */,
 				10C667D92EEAA14500C6FB7B /* Bluetooth_keybord_UtilTests.xctest */,
 				10C667E32EEAA14500C6FB7B /* Bluetooth_keybord_UtilUITests.xctest */,
+				10C8A4692F06793800B967FA /* MacroPadUtil.app */,
+				10C8A4772F06793900B967FA /* MacroPadUtilTests.xctest */,
+				10C8A4812F06793900B967FA /* MacroPadUtilUITests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -188,6 +275,74 @@
 			productReference = 10C667E32EEAA14500C6FB7B /* Bluetooth_keybord_UtilUITests.xctest */;
 			productType = "com.apple.product-type.bundle.ui-testing";
 		};
+		10C8A4682F06793800B967FA /* MacroPadUtil */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 10C8A4892F06793900B967FA /* Build configuration list for PBXNativeTarget "MacroPadUtil" */;
+			buildPhases = (
+				10C8A4652F06793800B967FA /* Sources */,
+				10C8A4662F06793800B967FA /* Frameworks */,
+				10C8A4672F06793800B967FA /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				10C8A46A2F06793800B967FA /* MacroPadUtil */,
+			);
+			name = MacroPadUtil;
+			packageProductDependencies = (
+			);
+			productName = MacroPadUtil;
+			productReference = 10C8A4692F06793800B967FA /* MacroPadUtil.app */;
+			productType = "com.apple.product-type.application";
+		};
+		10C8A4762F06793900B967FA /* MacroPadUtilTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 10C8A48C2F06793900B967FA /* Build configuration list for PBXNativeTarget "MacroPadUtilTests" */;
+			buildPhases = (
+				10C8A4732F06793900B967FA /* Sources */,
+				10C8A4742F06793900B967FA /* Frameworks */,
+				10C8A4752F06793900B967FA /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				10C8A4792F06793900B967FA /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				10C8A47A2F06793900B967FA /* MacroPadUtilTests */,
+			);
+			name = MacroPadUtilTests;
+			packageProductDependencies = (
+			);
+			productName = MacroPadUtilTests;
+			productReference = 10C8A4772F06793900B967FA /* MacroPadUtilTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		10C8A4802F06793900B967FA /* MacroPadUtilUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 10C8A48F2F06793900B967FA /* Build configuration list for PBXNativeTarget "MacroPadUtilUITests" */;
+			buildPhases = (
+				10C8A47D2F06793900B967FA /* Sources */,
+				10C8A47E2F06793900B967FA /* Frameworks */,
+				10C8A47F2F06793900B967FA /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				10C8A4832F06793900B967FA /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				10C8A4842F06793900B967FA /* MacroPadUtilUITests */,
+			);
+			name = MacroPadUtilUITests;
+			packageProductDependencies = (
+			);
+			productName = MacroPadUtilUITests;
+			productReference = 10C8A4812F06793900B967FA /* MacroPadUtilUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -195,8 +350,8 @@
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = 1;
-				LastSwiftUpdateCheck = 2610;
-				LastUpgradeCheck = 2610;
+				LastSwiftUpdateCheck = 2620;
+				LastUpgradeCheck = 2620;
 				TargetAttributes = {
 					10C667C92EEAA14300C6FB7B = {
 						CreatedOnToolsVersion = 26.1.1;
@@ -208,6 +363,17 @@
 					10C667E22EEAA14500C6FB7B = {
 						CreatedOnToolsVersion = 26.1.1;
 						TestTargetID = 10C667C92EEAA14300C6FB7B;
+					};
+					10C8A4682F06793800B967FA = {
+						CreatedOnToolsVersion = 26.2;
+					};
+					10C8A4762F06793900B967FA = {
+						CreatedOnToolsVersion = 26.2;
+						TestTargetID = 10C8A4682F06793800B967FA;
+					};
+					10C8A4802F06793900B967FA = {
+						CreatedOnToolsVersion = 26.2;
+						TestTargetID = 10C8A4682F06793800B967FA;
 					};
 				};
 			};
@@ -228,6 +394,9 @@
 				10C667C92EEAA14300C6FB7B /* Bluetooth_keybord_Util */,
 				10C667D82EEAA14500C6FB7B /* Bluetooth_keybord_UtilTests */,
 				10C667E22EEAA14500C6FB7B /* Bluetooth_keybord_UtilUITests */,
+				10C8A4682F06793800B967FA /* MacroPadUtil */,
+				10C8A4762F06793900B967FA /* MacroPadUtilTests */,
+				10C8A4802F06793900B967FA /* MacroPadUtilUITests */,
 			);
 		};
 /* End PBXProject section */
@@ -248,6 +417,27 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		10C667E12EEAA14500C6FB7B /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		10C8A4672F06793800B967FA /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		10C8A4752F06793900B967FA /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		10C8A47F2F06793900B967FA /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -278,6 +468,27 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		10C8A4652F06793800B967FA /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		10C8A4732F06793900B967FA /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		10C8A47D2F06793900B967FA /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -290,6 +501,16 @@
 			isa = PBXTargetDependency;
 			target = 10C667C92EEAA14300C6FB7B /* Bluetooth_keybord_Util */;
 			targetProxy = 10C667E42EEAA14500C6FB7B /* PBXContainerItemProxy */;
+		};
+		10C8A4792F06793900B967FA /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 10C8A4682F06793800B967FA /* MacroPadUtil */;
+			targetProxy = 10C8A4782F06793900B967FA /* PBXContainerItemProxy */;
+		};
+		10C8A4832F06793900B967FA /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 10C8A4682F06793800B967FA /* MacroPadUtil */;
+			targetProxy = 10C8A4822F06793900B967FA /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -328,6 +549,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
+				DEAD_CODE_STRIPPING = YES;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				DEVELOPMENT_TEAM = LC4G6YUVK3;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
@@ -353,6 +575,7 @@
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
 				SDKROOT = macosx;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 			};
@@ -392,6 +615,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
+				DEAD_CODE_STRIPPING = YES;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = LC4G6YUVK3;
 				ENABLE_NS_ASSERTIONS = NO;
@@ -410,7 +634,8 @@
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				SDKROOT = macosx;
-				SWIFT_COMPILATION_MODE = wholemodule;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_COMPILATION_MODE = singlefile;
 			};
 			name = Release;
 		};
@@ -423,6 +648,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
 				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_TEAM = LC4G6YUVK3;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
@@ -451,13 +677,14 @@
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				REGISTER_APP_GROUPS = YES;
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
-				SUPPORTED_PLATFORMS = macosx;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
 				SUPPORTS_MACCATALYST = NO;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 2;
 			};
 			name = Debug;
 		};
@@ -470,6 +697,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
 				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_TEAM = LC4G6YUVK3;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
@@ -498,13 +726,14 @@
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				REGISTER_APP_GROUPS = YES;
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
-				SUPPORTED_PLATFORMS = macosx;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
 				SUPPORTS_MACCATALYST = NO;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 2;
 			};
 			name = Release;
 		};
@@ -514,6 +743,7 @@
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_TEAM = LC4G6YUVK3;
 				GENERATE_INFOPLIST_FILE = YES;
 				MACOSX_DEPLOYMENT_TARGET = 26.1;
@@ -535,6 +765,7 @@
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_TEAM = LC4G6YUVK3;
 				GENERATE_INFOPLIST_FILE = YES;
 				MACOSX_DEPLOYMENT_TARGET = 26.1;
@@ -555,6 +786,7 @@
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_TEAM = LC4G6YUVK3;
 				GENERATE_INFOPLIST_FILE = YES;
 				MARKETING_VERSION = 1.0;
@@ -574,6 +806,7 @@
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_TEAM = LC4G6YUVK3;
 				GENERATE_INFOPLIST_FILE = YES;
 				MARKETING_VERSION = 1.0;
@@ -585,6 +818,167 @@
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
 				TEST_TARGET_NAME = Bluetooth_keybord_Util;
+			};
+			name = Release;
+		};
+		10C8A48A2F06793900B967FA /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = LC4G6YUVK3;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.6;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.ryoya.MacroPadUtil;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		10C8A48B2F06793900B967FA /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = LC4G6YUVK3;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.6;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.ryoya.MacroPadUtil;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		10C8A48D2F06793900B967FA /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = LC4G6YUVK3;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.2;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.icloud.ryouya47.MacroPadUtilTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/MacroPadUtil.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/MacroPadUtil";
+			};
+			name = Debug;
+		};
+		10C8A48E2F06793900B967FA /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = LC4G6YUVK3;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.2;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.icloud.ryouya47.MacroPadUtilTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/MacroPadUtil.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/MacroPadUtil";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		10C8A4902F06793900B967FA /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = LC4G6YUVK3;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.2;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.icloud.ryouya47.MacroPadUtilUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = MacroPadUtil;
+			};
+			name = Debug;
+		};
+		10C8A4912F06793900B967FA /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = LC4G6YUVK3;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.2;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.icloud.ryouya47.MacroPadUtilUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = MacroPadUtil;
+				VALIDATE_PRODUCT = YES;
 			};
 			name = Release;
 		};
@@ -623,6 +1017,33 @@
 			buildConfigurations = (
 				10C667F42EEAA14500C6FB7B /* Debug */,
 				10C667F52EEAA14500C6FB7B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		10C8A4892F06793900B967FA /* Build configuration list for PBXNativeTarget "MacroPadUtil" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				10C8A48A2F06793900B967FA /* Debug */,
+				10C8A48B2F06793900B967FA /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		10C8A48C2F06793900B967FA /* Build configuration list for PBXNativeTarget "MacroPadUtilTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				10C8A48D2F06793900B967FA /* Debug */,
+				10C8A48E2F06793900B967FA /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		10C8A48F2F06793900B967FA /* Build configuration list for PBXNativeTarget "MacroPadUtilUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				10C8A4902F06793900B967FA /* Debug */,
+				10C8A4912F06793900B967FA /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

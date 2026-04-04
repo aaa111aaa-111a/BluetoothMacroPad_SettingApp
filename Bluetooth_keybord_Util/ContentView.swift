@@ -8,15 +8,67 @@
 import SwiftUI
 import SwiftData
 import UniformTypeIdentifiers
+import Combine
 
-// サイドバー項目
+// MARK: - データ構造
+
+struct KeyFunction: Codable {
+    let name: String      // 機能名（表示用）
+    let shortcut: String  // ショートカット（送信用）
+}
+
+struct CustomShortcut: Codable, Identifiable {
+    var id: UUID = UUID()
+    var name: String
+    var shortcut: String
+}
+
+// MARK: - カスタムショートカット管理
+
+class CustomShortcutStore: ObservableObject {
+    @Published var shortcuts: [CustomShortcut] = []
+    private let saveKey = "CustomShortcuts"
+
+    init() { load() }
+
+    func add(name: String, shortcut: String) {
+        shortcuts.append(CustomShortcut(name: name, shortcut: shortcut))
+        save()
+    }
+
+    func update(_ updated: CustomShortcut) {
+        guard let index = shortcuts.firstIndex(where: { $0.id == updated.id }) else { return }
+        shortcuts[index] = updated
+        save()
+    }
+
+    func delete(id: UUID) {
+        shortcuts.removeAll { $0.id == id }
+        save()
+    }
+
+    private func save() {
+        if let data = try? JSONEncoder().encode(shortcuts) {
+            UserDefaults.standard.set(data, forKey: saveKey)
+        }
+    }
+
+    private func load() {
+        guard let data = UserDefaults.standard.data(forKey: saveKey),
+              let decoded = try? JSONDecoder().decode([CustomShortcut].self, from: data) else { return }
+        shortcuts = decoded
+    }
+}
+
+// MARK: - サイドバー項目
+
 enum SidebarItem: String, CaseIterable, Identifiable {
     case dashboard = "機能割り当て設定"
     case devices = "デバイス一覧"
     case settings = "アプリの設定"
-    
+
     var id: String { self.rawValue }
-    
+
     var iconName: String {
         switch self {
         case .dashboard: return "gauge"
@@ -25,6 +77,8 @@ enum SidebarItem: String, CaseIterable, Identifiable {
         }
     }
 }
+
+// MARK: - メインビュー
 
 struct ContentView: View {
     @StateObject private var btManager = BluetoothManager()
@@ -39,7 +93,7 @@ struct ContentView: View {
             }
             .navigationTitle("メニュー")
             .listStyle(.sidebar)
-            
+
         } detail: {
             if let selectedItem {
                 switch selectedItem {
@@ -57,38 +111,54 @@ struct ContentView: View {
     }
 }
 
-// MARK: - ダッシュボード（ドラッグ＆ドロップ画面）
+// MARK: - ダッシュボード
 
 struct DragDropTilesView: View {
     @ObservedObject var btManager: BluetoothManager
-    
-    // 1. タイルのデータソース (偶数:機能名, 奇数:ショートカット)
-    // ★ここを変更: ペアで定義します
+    @StateObject private var store = CustomShortcutStore()
+
+    @State private var showAddSheet = false
+    @State private var editingShortcut: CustomShortcut? = nil
+
     let sourceTiles = [
         "割り当てなし", "none" ,
         "右デスクトップ", "control →",
         "左デスクトップ", "control ←",
+        "Misson Control", "control ↑",
+        "全画面", "control command f",
+        "ブラウザ　戻る", "command [",
+        "ブラウザ　進む", "command ]",
+        "次のタブ", "control tab",
+        "前のタブ", "control shift tab",
+        "保存", "command S",
+        "Safariを開く", "option S",
+        "Geminiを起動", "option G",
+        "上矢印", "↑",
+        "下矢印","↓",
+        "右矢印", "→",
+        "左矢印", "←",
+        "アプリ切り替え", "command tab",
+        "ズーム(拡大)", "command +",
+        "ズーム(縮小)", "command -",
+        "シェーディングタイプを切り替え", "shift z",
+        "ペンツール", "p",
         "コピー", "command c",
         "貼り付け", "command v",
-        "ペンツール", "p",
-        "ブラシツール", "b",
         "Spotlight", "command space",
-        "全画面", "control command f"
     ]
-    
-    // 2. ドロップされた情報を格納する配列（ショートカット文字列が入る）
-    @State private var droppedContents: [String?] = Array(repeating: nil, count: 10)
-    
-    let slotLabels = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"]
+
+    @State private var droppedContents: [KeyFunction?] = Array(repeating: nil, count: 10)
+
+    let slotLabels = ["1", "2", "3", "4", "5", "6","7", "8", "9", "10" ]
     private let saveKey = "SavedDroppedContents"
-    
+
     var body: some View {
-        HStack(spacing: 0) {  //Holozontal Stack
+        HStack(spacing: 0) {
             // --- 左側：キー割り当てエリア ---
             VStack(spacing: 20) {
                 Text("キー割り当てエリア")
                     .font(.headline)
-                
+
                 // 上段 (Index 0〜4)
                 HStack(spacing: 15) {
                     ForEach(0..<5, id: \.self) { index in
@@ -100,7 +170,7 @@ struct DragDropTilesView: View {
                         )
                     }
                 }
-                
+
                 // 下段 (Index 5〜9)
                 HStack(spacing: 15) {
                     ForEach(5..<10, id: \.self) { index in
@@ -112,30 +182,29 @@ struct DragDropTilesView: View {
                         )
                     }
                 }
-                
+
                 Divider().padding(.vertical)
-                
+
                 // --- 結果確認エリア ---
                 VStack(alignment: .leading, spacing: 10) {
-                    // 送信予定データ (16進数)
                     VStack(alignment: .leading) {
-                        Text("送信予定データ (16進数):")
+                        Text("送信予定データ:")
                             .font(.caption).foregroundColor(.blue)
                         Text(resultHexArrayDescription)
                             .font(.system(.caption, design: .monospaced))
                             .foregroundColor(.blue)
                     }
-                    
+
                     Divider()
-                    
-                    // 送信ボタン
+
                     HStack {
                         Text(btManager.logMessage)
                             .font(.caption)
                             .foregroundColor(btManager.isConnected ? .green : .red)
                         Spacer()
                         Button(action: {
-                            let hexArray = KeyConversionManager.convertArray(labels: droppedContents)
+                            let shortcuts = droppedContents.map { $0?.shortcut }
+                            let hexArray = KeyConversionManager.convertArray(labels: shortcuts)
                             btManager.sendConfigData(hexArray)
                         }) {
                             HStack {
@@ -158,138 +227,245 @@ struct DragDropTilesView: View {
             .padding()
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .background(Color.gray.opacity(0.05))
-            
-            // --- 右側：タイル一覧 ---
-            VStack {
-                Text("キー素材")
-                    .font(.headline)
-                    .padding(.top)
-                
-                ScrollView {
-                    LazyVStack(spacing: 10) {
-                        // ★修正: 2つ飛ばしでループしてペアを取得
-                        ForEach(0..<sourceTiles.count / 2, id: \.self) { i in
-                            let name = sourceTiles[i * 2]       // 偶数: 名前
-                            let shortcut = sourceTiles[i * 2 + 1] // 奇数: ショートカット
-                            
-                            DraggableTile(name: name, shortcut: shortcut)
+
+            // --- 右側：タイル一覧（2列） ---
+            HStack(alignment: .top, spacing: 0) {
+
+                // 左列：カスタムショートカット
+                VStack(spacing: 0) {
+                    HStack {
+                        Text("カスタム")
+                            .font(.headline)
+                        Spacer()
+                        Button(action: { showAddSheet = true }) {
+                            Image(systemName: "plus.circle.fill")
+                                .font(.title3)
                         }
+                        .buttonStyle(.plain)
                     }
-                    .padding()
+                    .padding(.top, 12)
+                    .padding(.horizontal, 12)
+
+                    ScrollView {
+                        LazyVStack(spacing: 10) {
+                            if store.shortcuts.isEmpty {
+                                Text("＋ボタンで\n追加できます")
+                                    .font(.caption)
+                                    .foregroundColor(.secondary)
+                                    .multilineTextAlignment(.center)
+                                    .frame(width: 120, height: 60)
+                                    .padding(.top, 8)
+                            } else {
+                                ForEach(store.shortcuts) { item in
+                                    CustomDraggableTile(
+                                        item: item,
+                                        onEdit: { editingShortcut = item },
+                                        onDelete: { store.delete(id: item.id) }
+                                    )
+                                }
+                            }
+                        }
+                        .padding()
+                    }
                 }
+                .frame(width: 160)
+
+                Divider()
+
+                // 右列：デフォルトプリセット
+                VStack(spacing: 0) {
+                    Text("デフォルト")
+                        .font(.headline)
+                        .padding(.top, 12)
+
+                    ScrollView {
+                        LazyVStack(spacing: 10) {
+                            ForEach(0..<sourceTiles.count / 2, id: \.self) { i in
+                                let name = sourceTiles[i * 2]
+                                let shortcut = sourceTiles[i * 2 + 1]
+                                DraggableTile(name: name, shortcut: shortcut)
+                            }
+                        }
+                        .padding()
+                    }
+                }
+                .frame(width: 160)
             }
-            .frame(width: 160)
-            .background(Color.white)
             .shadow(radius: 2)
         }
         .onAppear { loadData() }
+        .sheet(isPresented: $showAddSheet) {
+            CustomShortcutEditorSheet(existing: nil) { name, shortcut in
+                store.add(name: name, shortcut: shortcut)
+            }
+        }
+        .sheet(item: $editingShortcut) { item in
+            CustomShortcutEditorSheet(existing: item) { name, shortcut in
+                store.update(CustomShortcut(id: item.id, name: name, shortcut: shortcut))
+            }
+        }
     }
-    
-    // ドロップ時の処理（ショートカット文字列を保存します）
-    private func handleDrop(index: Int, text: String) {
-        droppedContents[index] = text
+
+    private func handleDrop(index: Int, keyFunc: KeyFunction) {
+        droppedContents[index] = keyFunc
         saveData()
     }
-    
+
     private func saveData() {
         do {
             let data = try JSONEncoder().encode(droppedContents)
             UserDefaults.standard.set(data, forKey: saveKey)
         } catch { print("Save failed: \(error)") }
     }
-    
+
     private func loadData() {
         guard let data = UserDefaults.standard.data(forKey: saveKey) else { return }
         do {
-            var decoded = try JSONDecoder().decode([String?].self, from: data)
+            var decoded = try JSONDecoder().decode([KeyFunction?].self, from: data)
             while decoded.count < 10 { decoded.append(nil) }
             self.droppedContents = Array(decoded.prefix(10))
         } catch { print("Load failed: \(error)") }
     }
-    
-    // 16進数表示用の計算プロパティ
+
     var resultHexArrayDescription: String {
-        let hexArray = KeyConversionManager.convertArray(labels: droppedContents)
+        let shortcuts = droppedContents.map { $0?.shortcut }
+        let hexArray = KeyConversionManager.convertArray(labels: shortcuts)
         let hexStrings = hexArray.map { String(format: "0x%04X", $0) }
         return "[" + hexStrings.joined(separator: ", ") + "]"
     }
 }
 
-// MARK: - コンポーネント定義
+// MARK: - UI コンポーネント
 
-// ドラッグ可能なタイル (名前とショートカットを表示)
 struct DraggableTile: View {
     let name: String
     let shortcut: String
-    
+
     var body: some View {
         VStack(spacing: 2) {
-            // メイン：機能名（偶数番目）
             Text(name)
                 .font(.subheadline)
                 .fontWeight(.bold)
                 .multilineTextAlignment(.center)
-            
-            // サブ：ショートカット（奇数番目）
+                .foregroundColor(.primary)
+
             Text(shortcut)
                 .font(.caption2)
-                .foregroundColor(.white.opacity(0.5))
+                .foregroundColor(.secondary)
+                .monospaced()
         }
         .frame(width: 120, height: 60)
-        .background(Color.blue)
-        .foregroundColor(.white)
+        .background(Color.secondaryGroupedBackground)
         .cornerRadius(8)
-        // ★重要: ドラッグするデータは「ショートカット文字列」にします
-        // これにより、ドロップ先で自動変換が可能になります
-        .draggable(shortcut)
+        .shadow(color: Color.black.opacity(0.05), radius: 3, x: 0, y: 1)
+        .draggable("\(name)|\(shortcut)")
+    }
+}
+
+struct CustomDraggableTile: View {
+    let item: CustomShortcut
+    var onEdit: () -> Void
+    var onDelete: () -> Void
+
+    @State private var isHovered = false
+
+    var body: some View {
+        ZStack(alignment: .topTrailing) {
+            VStack(spacing: 2) {
+                Text(item.name)
+                    .font(.subheadline)
+                    .fontWeight(.bold)
+                    .multilineTextAlignment(.center)
+                    .foregroundColor(.primary)
+
+                Text(item.shortcut)
+                    .font(.caption2)
+                    .foregroundColor(.secondary)
+                    .monospaced()
+            }
+            .frame(width: 120, height: 60)
+            .background(Color.secondaryGroupedBackground)
+            .cornerRadius(8)
+            .shadow(color: Color.black.opacity(0.05), radius: 3, x: 0, y: 1)
+            .draggable("\(item.name)|\(item.shortcut)")
+
+            if isHovered {
+                HStack(spacing: 4) {
+                    Button(action: onEdit) {
+                        Image(systemName: "pencil")
+                            .font(.caption2)
+                            .padding(4)
+                            .background(Color.blue.opacity(0.85))
+                            .foregroundColor(.white)
+                            .cornerRadius(4)
+                    }
+                    .buttonStyle(.plain)
+
+                    Button(action: onDelete) {
+                        Image(systemName: "trash")
+                            .font(.caption2)
+                            .padding(4)
+                            .background(Color.red.opacity(0.85))
+                            .foregroundColor(.white)
+                            .cornerRadius(4)
+                    }
+                    .buttonStyle(.plain)
+                }
+                .padding(4)
+            }
+        }
+        .onHover { hovering in isHovered = hovering }
     }
 }
 
 struct DropSlot: View {
     let label: String
-    let content: String? // ここにはショートカット文字列("control ->"など)が入る
+    let content: KeyFunction?
     let index: Int
-    let action: (Int, String) -> Void
-    
+    let action: (Int, KeyFunction) -> Void
+
     @State private var isTargeted = false
-    
+
     var body: some View {
         ZStack {
             RoundedRectangle(cornerRadius: 12)
-                .fill(isTargeted ? Color.orange.opacity(0.3) : Color.white)
+                .fill(isTargeted ? Color.blue.opacity(0.5) : Color.secondaryGroupedBackground)
                 .stroke(Color.gray.opacity(0.5), lineWidth: 1)
                 .frame(width: 100, height: 100)
-            
+                .shadow(color: .black.opacity(0.1), radius: 2, x:0,y:1)
+
             VStack {
                 Text(label)
                     .font(.caption)
-                    .foregroundColor(.gray)
+                    .foregroundColor(.secondary)
                     .frame(maxWidth: .infinity, alignment: .topLeading)
                     .padding(5)
-                
+
                 Spacer()
-                
+
                 if let content = content {
-                    // ドロップされたショートカットを表示
-                    Text(content)
+                    Text(content.name)
                         .font(.headline)
                         .fontWeight(.semibold)
-                        .foregroundColor(.black)
+                        .foregroundColor(.primary)
                         .multilineTextAlignment(.center)
                         .padding(.bottom, 10)
                 } else {
                     Image(systemName: "plus")
                         .font(.title)
-                        .foregroundColor(.gray.opacity(0.2))
+                        .foregroundColor(.secondary.opacity(0.3))
                 }
-                
+
                 Spacer()
             }
         }
         .frame(width: 100, height: 100)
         .dropDestination(for: String.self) { items, location in
             guard let item = items.first else { return false }
-            action(index, item)
+            let parts = item.split(separator: "|")
+            guard parts.count == 2 else { return false }
+            let keyFunc = KeyFunction(name: String(parts[0]), shortcut: String(parts[1]))
+            action(index, keyFunc)
             return true
         } isTargeted: { targeted in
             isTargeted = targeted
@@ -297,28 +473,107 @@ struct DropSlot: View {
     }
 }
 
-// MARK: - 変換ロジック (抽象化・再利用可能)
+// MARK: - カスタムショートカット追加・編集シート
+
+struct CustomShortcutEditorSheet: View {
+    @Environment(\.dismiss) var dismiss
+    var existing: CustomShortcut?
+    var onSave: (String, String) -> Void
+
+    @State private var name: String = ""
+    @State private var shortcut: String = ""
+
+    var hexPreview: String {
+        guard !shortcut.trimmingCharacters(in: .whitespaces).isEmpty else { return "" }
+        let hex = KeyConversionManager.convertToHex(shortcut: shortcut)
+        return String(format: "0x%04X", hex)
+    }
+
+    var isValid: Bool {
+        !name.trimmingCharacters(in: .whitespaces).isEmpty &&
+        !shortcut.trimmingCharacters(in: .whitespaces).isEmpty
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 20) {
+            Text(existing == nil ? "ショートカットを追加" : "ショートカットを編集")
+                .font(.headline)
+
+            VStack(alignment: .leading, spacing: 6) {
+                Text("名前")
+                    .font(.subheadline).foregroundColor(.secondary)
+                TextField("例: 保存", text: $name)
+                    .textFieldStyle(.roundedBorder)
+            }
+
+            VStack(alignment: .leading, spacing: 6) {
+                Text("ショートカット")
+                    .font(.subheadline).foregroundColor(.secondary)
+                TextField("例: command shift s", text: $shortcut)
+                    .textFieldStyle(.roundedBorder)
+                    .monospaced()
+
+                if !hexPreview.isEmpty {
+                    Text("HEXコード: \(hexPreview)")
+                        .font(.caption)
+                        .foregroundColor(.blue)
+                        .monospaced()
+                }
+
+                Text("""
+                    修飾キー: command / control / shift / alt
+                    キー: a-z, 0-9, space, enter, esc, tab, backspace
+                         →, ←, ↑, ↓, -, =, [, ], \\, ;, ', ,, ., /
+                    """)
+                    .font(.caption2)
+                    .foregroundColor(.secondary)
+                    .padding(.top, 2)
+            }
+
+            HStack {
+                Button("キャンセル") { dismiss() }
+                    .keyboardShortcut(.escape, modifiers: [])
+                Spacer()
+                Button(existing == nil ? "追加" : "保存") {
+                    onSave(
+                        name.trimmingCharacters(in: .whitespaces),
+                        shortcut.trimmingCharacters(in: .whitespaces)
+                    )
+                    dismiss()
+                }
+                .buttonStyle(.borderedProminent)
+                .disabled(!isValid)
+                .keyboardShortcut(.return, modifiers: .command)
+            }
+        }
+        .padding(24)
+        .frame(minWidth: 340)
+        .onAppear {
+            if let existing {
+                name = existing.name
+                shortcut = existing.shortcut
+            }
+        }
+    }
+}
+
+// MARK: - 変換ロジック
 
 class KeyConversionManager {
-    
-    // 文字列("control ->")を解析してHIDコード(UInt16)に変換する関数
-    // これを使えば、sourceTilesに新しいショートカットを文字で書くだけで機能します
+
     static func convertToHex(shortcut: String) -> UInt16 {
-        // 小文字にしてスペースで分割 (例: "control command ->" -> ["control", "command", "->"])
         let parts = shortcut.lowercased().split(separator: " ")
-        
+
         var mod: UInt8 = 0x00
         var key: UInt8 = 0x00
-        
+
         for part in parts {
             switch part {
-            // --- 修飾キー (Modifiers) ---
             case "cmd", "command", "gui": mod |= 0x08
             case "ctrl", "control":       mod |= 0x01
             case "shift":                 mod |= 0x02
             case "alt", "opt", "option":  mod |= 0x04
-                
-            // --- 特殊キー ---
+
             case "right", "→":   key = 0x4F
             case "left", "←":    key = 0x50
             case "up", "↑":      key = 0x52
@@ -329,20 +584,17 @@ class KeyConversionManager {
             case "tab":          key = 0x2B
             case "backspace":    key = 0x2A
             case "none":         key = 0x00
-                
-            // --- 通常の文字 (a-z, 0-9) ---
+
             default:
                 if let char = part.first {
                     key = charToHID(char)
                 }
             }
         }
-        
-        // 合体 (上位8bit: Mod, 下位8bit: Key)
+
         return (UInt16(mod) << 8) | UInt16(key)
     }
-    
-    // 文字からHIDコードへのマッピング helper
+
     private static func charToHID(_ char: Character) -> UInt8 {
         switch char {
         case "a": return 0x04; case "b": return 0x05; case "c": return 0x06; case "d": return 0x07
@@ -361,8 +613,7 @@ class KeyConversionManager {
         default: return 0x00
         }
     }
-    
-    // 配列一括変換
+
     static func convertArray(labels: [String?]) -> [UInt16] {
         return labels.map { label in
             guard let text = label else { return 0x0000 }
@@ -371,10 +622,10 @@ class KeyConversionManager {
     }
 }
 
-// プレビュー用 (実際の送信はできませんが画面確認用)
+// MARK: - プレビュー
+
 struct DragDropTilesView_Previews: PreviewProvider {
     static var previews: some View {
-        // プレビュー用にダミーのManagerを渡す
         DragDropTilesView(btManager: BluetoothManager())
             .previewInterfaceOrientation(.landscapeLeft)
     }
