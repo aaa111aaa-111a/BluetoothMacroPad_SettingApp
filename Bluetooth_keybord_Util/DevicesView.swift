@@ -7,6 +7,7 @@
 
 // DevicesView.swift
 import SwiftUI
+import Combine
 
 struct DevicesView: View {
     // 親(ContentView)から渡されるマネージャーを受け取る
@@ -40,7 +41,7 @@ struct DevicesView: View {
                 }
             }
         }
-        .formStyle(.grouped) // macOSの設定画面っぽい見た目になります
+        .formStyle(.grouped) // macOSの設定画面っぽい見た目になる
         .padding()
     }
 }
